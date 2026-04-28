@@ -1,0 +1,76 @@
+<div class="page">
+  <h1 class="page-title">Employees</h1>
+
+  <div *ngIf="message" class="alert" [ngClass]="messageType === 'success' ? 'alert-success' : 'alert-error'">
+    {{ message }}
+  </div>
+
+  <!-- Create Employee -->
+  <div class="card">
+    <h2 class="card-title">Add New Employee</h2>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Name *</label>
+        <input class="form-control" [(ngModel)]="form.name" placeholder="Jane Smith" />
+      </div>
+      <div class="form-group">
+        <label>Email *</label>
+        <input class="form-control" [(ngModel)]="form.email" type="email" placeholder="jane@example.com" />
+      </div>
+      <div class="form-group">
+        <label>Department</label>
+        <input class="form-control" [(ngModel)]="form.department" placeholder="Engineering" />
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" (click)="submit()">+ Add Employee</button>
+    </div>
+  </div>
+
+  <!-- List -->
+  <div class="card">
+    <div class="filter-bar">
+      <input class="form-control" [(ngModel)]="filterName" (ngModelChange)="onFilterChange()"
+             placeholder="Filter by name..." />
+      <span style="color:#718096;font-size:.85rem;">{{ totalElements }} result(s)</span>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Created</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let emp of employees">
+            <td>{{ emp.id }}</td>
+            <td><strong>{{ emp.name }}</strong></td>
+            <td>{{ emp.email }}</td>
+            <td>
+              <span *ngIf="emp.department" class="badge badge-dept">{{ emp.department }}</span>
+              <span *ngIf="!emp.department" style="color:#a0aec0">—</span>
+            </td>
+            <td style="color:#718096;font-size:.82rem;">{{ emp.createdAt | date:'mediumDate' }}</td>
+          </tr>
+          <tr *ngIf="employees.length === 0">
+            <td colspan="5" class="empty-state">No employees found.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination" *ngIf="totalPages > 1">
+      <button class="btn btn-secondary btn-sm" (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 0">‹</button>
+      <button *ngFor="let p of pages" class="btn btn-sm"
+              [ngClass]="p === currentPage ? 'btn-primary' : 'btn-secondary'"
+              (click)="goToPage(p)">{{ p + 1 }}</button>
+      <button class="btn btn-secondary btn-sm" (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages - 1">›</button>
+    </div>
+  </div>
+</div>

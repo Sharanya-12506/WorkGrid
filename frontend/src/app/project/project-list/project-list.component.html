@@ -1,0 +1,77 @@
+<div class="page">
+  <h1 class="page-title">Projects</h1>
+
+  <div *ngIf="message" class="alert" [ngClass]="messageType === 'success' ? 'alert-success' : 'alert-error'">
+    {{ message }}
+  </div>
+
+  <!-- Create Project -->
+  <div class="card">
+    <h2 class="card-title">Add New Project</h2>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Title *</label>
+        <input class="form-control" [(ngModel)]="form.title" placeholder="Project Alpha" />
+      </div>
+      <div class="form-group">
+        <label>Deadline *</label>
+        <input class="form-control" [(ngModel)]="form.deadline" type="date" />
+      </div>
+      <div class="form-group" style="grid-column: 1 / -1">
+        <label>Description</label>
+        <textarea class="form-control" [(ngModel)]="form.description" rows="2"
+                  placeholder="Brief description of the project..."></textarea>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" (click)="submit()">+ Add Project</button>
+    </div>
+  </div>
+
+  <!-- List -->
+  <div class="card">
+    <div class="filter-bar">
+      <input class="form-control" [(ngModel)]="filterTitle" (ngModelChange)="onFilterChange()"
+             placeholder="Filter by title..." />
+      <span style="color:#718096;font-size:.85rem;">{{ totalElements }} result(s)</span>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Deadline</th>
+            <th>Created</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let proj of projects">
+            <td>{{ proj.id }}</td>
+            <td><strong>{{ proj.title }}</strong></td>
+            <td style="max-width:250px;color:#718096;font-size:.85rem;">{{ proj.description || '—' }}</td>
+            <td>
+              <span class="badge" [ngClass]="isOverdue(proj.deadline) ? 'badge-danger' : 'badge-project'">
+                {{ proj.deadline | date:'mediumDate' }}
+              </span>
+            </td>
+            <td style="color:#718096;font-size:.82rem;">{{ proj.createdAt | date:'mediumDate' }}</td>
+          </tr>
+          <tr *ngIf="projects.length === 0">
+            <td colspan="5" class="empty-state">No projects found.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination" *ngIf="totalPages > 1">
+      <button class="btn btn-secondary btn-sm" (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 0">‹</button>
+      <button *ngFor="let p of pages" class="btn btn-sm"
+              [ngClass]="p === currentPage ? 'btn-primary' : 'btn-secondary'"
+              (click)="goToPage(p)">{{ p + 1 }}</button>
+      <button class="btn btn-secondary btn-sm" (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages - 1">›</button>
+    </div>
+  </div>
+</div>

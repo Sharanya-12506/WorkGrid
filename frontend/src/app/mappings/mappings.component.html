@@ -1,0 +1,58 @@
+<div class="page">
+  <h1 class="page-title">Employee–Project Mappings</h1>
+
+  <div class="card">
+    <div class="filter-bar">
+      <input class="form-control" [(ngModel)]="filterEmployee" (ngModelChange)="onFilterChange()"
+             placeholder="Filter by employee name..." />
+      <input class="form-control" [(ngModel)]="filterProject" (ngModelChange)="onFilterChange()"
+             placeholder="Filter by project name..." />
+      <button class="btn btn-secondary" (click)="load()">↻ Refresh</button>
+      <span style="color:#718096;font-size:.85rem;">{{ allFiltered }} result(s)</span>
+    </div>
+
+    <div *ngIf="loading" class="empty-state">Loading mappings…</div>
+
+    <div class="table-wrapper" *ngIf="!loading">
+      <table>
+        <thead>
+          <tr>
+            <th>Employee ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Assigned Projects</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let m of filteredMappings">
+            <td>{{ m.employee.id }}</td>
+            <td><strong>{{ m.employee.name }}</strong></td>
+            <td>{{ m.employee.email }}</td>
+            <td>
+              <span *ngIf="m.employee.department" class="badge badge-dept">{{ m.employee.department }}</span>
+              <span *ngIf="!m.employee.department" style="color:#a0aec0">—</span>
+            </td>
+            <td>
+              <div class="tag-list" *ngIf="m.projects.length > 0">
+                <span *ngFor="let p of m.projects" class="badge badge-project">{{ p.title }}</span>
+              </div>
+              <span *ngIf="m.projects.length === 0" style="color:#a0aec0;font-size:.85rem;">No projects</span>
+            </td>
+          </tr>
+          <tr *ngIf="filteredMappings.length === 0">
+            <td colspan="5" class="empty-state">No mappings found.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination" *ngIf="totalPages > 1">
+      <button class="btn btn-secondary btn-sm" (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 0">‹</button>
+      <button *ngFor="let p of pages" class="btn btn-sm"
+              [ngClass]="p === currentPage ? 'btn-primary' : 'btn-secondary'"
+              (click)="goToPage(p)">{{ p + 1 }}</button>
+      <button class="btn btn-secondary btn-sm" (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages - 1">›</button>
+    </div>
+  </div>
+</div>

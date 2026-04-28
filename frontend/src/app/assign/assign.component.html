@@ -1,0 +1,65 @@
+<div class="page">
+  <h1 class="page-title">Assign Employee to Project</h1>
+
+  <div *ngIf="message" class="alert" [ngClass]="messageType === 'success' ? 'alert-success' : 'alert-error'">
+    {{ message }}
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Create Assignment</h2>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Employee *</label>
+        <select class="form-control" [(ngModel)]="selectedEmployeeId">
+          <option [ngValue]="null" disabled>— Select Employee —</option>
+          <option *ngFor="let emp of employees" [value]="emp.id">
+            {{ emp.name }} ({{ emp.email }})
+          </option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Project *</label>
+        <select class="form-control" [(ngModel)]="selectedProjectId">
+          <option [ngValue]="null" disabled>— Select Project —</option>
+          <option *ngFor="let proj of projects" [value]="proj.id">
+            {{ proj.title }}
+          </option>
+        </select>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" (click)="assign()">Assign</button>
+      <button class="btn btn-secondary" (click)="viewProjects()" [disabled]="!selectedEmployeeId">
+        View Employee's Projects
+      </button>
+    </div>
+  </div>
+
+  <!-- Projects for selected employee -->
+  <div class="card" *ngIf="viewingEmployee">
+    <h2 class="card-title">Projects for {{ viewingEmployee.name }}</h2>
+    <div class="table-wrapper">
+      <table *ngIf="assignedProjects.length > 0; else noProjects">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Deadline</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of assignedProjects">
+            <td>{{ p.id }}</td>
+            <td><strong>{{ p.title }}</strong></td>
+            <td style="color:#718096;font-size:.85rem;">{{ p.description || '—' }}</td>
+            <td>{{ p.deadline | date:'mediumDate' }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <ng-template #noProjects>
+        <p class="empty-state">No projects assigned yet.</p>
+      </ng-template>
+    </div>
+  </div>
+</div>
